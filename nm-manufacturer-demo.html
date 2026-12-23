@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>NM Enterprises — Manufacturer Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Noto+Sans+Devanagari:wght@500;600;700;800&family=Noto+Sans+Gurmukhi:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --steel-dark:#262b32;--steel:#4b5563;--tint:#e8eaed;--tint2:#c9ced6;
+    --bg:#eef0f2;--card:#ffffff;--ink:#1c1f24;--muted:#565e69;
+    --accent:#f5c518;--accent-ink:#111111;--accent-deep:#9a7400;--line:#d3d8de;--red:#b3261e;
+    --shadow:0 18px 44px rgba(38,43,50,.20);
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Archivo","Noto Sans Devanagari","Noto Sans Gurmukhi",system-ui,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.5;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button{font-family:inherit;cursor:pointer}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(38,43,50,.97);backdrop-filter:blur(8px);border-bottom:3px solid var(--accent)}
+  .topbar-in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.05rem;color:#ffffff;letter-spacing:.01em;text-transform:uppercase}
+  .brand-mark{width:36px;height:36px;border-radius:6px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:.82rem;font-weight:900;flex:none}
+  .badge{background:var(--accent);color:var(--accent-ink);font-size:.68rem;font-weight:900;letter-spacing:.08em;padding:4px 9px;border-radius:999px}
+  .langs{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  .lang-btn{min-height:40px;padding:8px 14px;border-radius:999px;border:1.5px solid #8b95a1;background:transparent;color:#ffffff;font-weight:800;font-size:.88rem}
+  .lang-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:38px 0 8px;text-align:center}
+  .hero h1{font-size:clamp(1.9rem,6vw,3.2rem);font-weight:900;line-height:1.12;letter-spacing:-.02em;color:var(--steel-dark);max-width:760px;margin:0 auto}
+  .hero p{color:var(--muted);font-size:clamp(1rem,2.6vw,1.15rem);max-width:620px;margin:14px auto 0;font-weight:600}
+  .hero-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 26px;border-radius:8px;text-transform:uppercase;letter-spacing:.03em;font-weight:900;font-size:1rem;border:2px solid var(--steel-dark);text-decoration:none}
+  .btn-solid{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn-ghost{background:#fff;color:var(--steel-dark)}
+
+  /* ---------- demo ---------- */
+  .section{padding:44px 0 6px}
+  .section h2{font-size:clamp(1.45rem,4.5vw,2rem);font-weight:900;color:var(--steel-dark);text-align:center;letter-spacing:.01em;text-transform:uppercase}
+  .section .sub{text-align:center;color:var(--muted);font-weight:600;margin:8px auto 0;max-width:560px}
+  .chapters{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:20px auto 0;max-width:820px}
+  .chap{min-height:38px;padding:7px 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--muted);font-weight:800;font-size:.82rem}
+  .chap.now{border-color:var(--steel-dark);background:var(--tint);color:var(--steel-dark)}
+  .chap.done{color:var(--steel);border-color:var(--tint2)}
+  .progress{max-width:420px;margin:16px auto 0}
+  .progress-meta{display:flex;justify-content:space-between;font-size:.8rem;font-weight:800;color:var(--muted);margin-bottom:6px}
+  .bar{height:9px;border-radius:99px;background:var(--tint2);overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .45s ease}
+  .instr{max-width:520px;margin:18px auto 0;background:var(--steel-dark);color:#fff;border-radius:10px;border-top:4px solid var(--accent);padding:14px 18px;text-align:center;box-shadow:var(--shadow)}
+  .instr .k{font-size:.72rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  .instr .t{font-size:1.18rem;font-weight:900;margin-top:2px}
+  .instr .d{font-size:.95rem;color:#d8dde3;font-weight:600;margin-top:3px}
+
+  .phone{max-width:400px;margin:22px auto 0;background:#171a1f;border-radius:38px;padding:11px;box-shadow:var(--shadow)}
+  .screen{background:#f7f8f9;border-radius:29px;overflow:hidden;min-height:480px;display:flex;flex-direction:column}
+  .screen-head{background:var(--steel-dark);color:#fff;padding:16px 18px 14px}
+  .screen-head .app{font-size:.72rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+  .screen-head .st{font-size:1.22rem;font-weight:900;margin-top:2px}
+  .screen-body{padding:16px;flex:1;display:flex;flex-direction:column;gap:10px}
+  .row{display:flex;justify-content:space-between;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:.95rem}
+  .row .l{color:var(--muted);font-weight:700}
+  .row .v{font-weight:900;text-align:right;color:var(--ink)}
+  .row .v.warn{color:var(--red)}
+  .row .v.good{color:var(--steel)}
+  .choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .choice div{border:2px solid var(--tint2);background:var(--tint);border-radius:8px;padding:14px 10px;text-align:center;font-weight:900;color:var(--steel-dark)}
+  .choice small{display:block;font-weight:700;color:var(--muted);font-size:.78rem;margin-top:2px}
+  .tap-zone{position:relative;margin-top:auto;padding-top:14px}
+  .tap-btn{width:100%;min-height:56px;border:none;border-radius:10px;text-transform:uppercase;letter-spacing:.02em;background:var(--accent);color:var(--accent-ink);font-size:1.05rem;font-weight:900;position:relative}
+  .tap-btn.pulse{animation:pulse 1.15s ease-in-out infinite}
+  @keyframes pulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(245,197,24,.9),0 0 0 0 rgba(38,43,50,.4)}
+    50%{box-shadow:0 0 0 6px rgba(245,197,24,.95),0 0 0 16px rgba(38,43,50,0)}
+  }
+  .tap-chip{position:absolute;top:-4px;right:10px;transform:translateY(-100%);background:var(--accent);color:var(--accent-ink);font-weight:900;font-size:.78rem;letter-spacing:.06em;padding:5px 12px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.18);animation:bob .9s ease-in-out infinite;pointer-events:none;white-space:nowrap}
+  .tap-chip::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--accent);border-bottom:none}
+  @keyframes bob{0%,100%{transform:translateY(-100%)}50%{transform:translateY(calc(-100% - 7px))}}
+  .result{margin-top:auto;background:var(--tint);border:1.5px solid var(--tint2);border-radius:10px;padding:14px}
+  .result .rt{font-weight:900;color:var(--steel-dark);font-size:1.02rem;display:flex;gap:8px;align-items:center}
+  .result ul{list-style:none;margin-top:8px;display:grid;gap:6px}
+  .result li{font-weight:700;font-size:.94rem;display:flex;gap:8px}
+  .result li::before{content:"✓";color:var(--accent-deep);font-weight:900}
+  .result .note{margin-top:10px;background:#fff8db;border:1.5px solid var(--accent-deep);border-radius:8px;padding:10px 12px;font-weight:800;font-size:.9rem;color:#5c4700}
+  .next-btn{width:100%;min-height:54px;margin-top:12px;border:none;border-radius:10px;text-transform:uppercase;letter-spacing:.02em;background:var(--steel-dark);color:#fff;font-size:1.05rem;font-weight:900}
+  .demo-actions{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+  .restart{min-height:44px;padding:10px 20px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font-weight:800;color:var(--steel-dark)}
+  .complete{text-align:center;padding:26px 10px}
+  .complete .big{width:74px;height:74px;margin:0 auto;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-size:2rem;color:var(--steel);font-weight:900}
+  .complete h3{font-size:1.35rem;font-weight:900;color:var(--steel-dark);margin-top:14px}
+  .complete p{color:var(--muted);font-weight:600;margin-top:6px}
+
+  /* ---------- plans ---------- */
+  .setup-banner{max-width:820px;margin:24px auto 0;background:var(--steel-dark);color:#fff;border-radius:12px;border-top:5px solid var(--accent);padding:18px 20px;text-align:center;box-shadow:var(--shadow)}
+  .setup-banner .s1{font-size:1.15rem;font-weight:900}
+  .setup-banner .s1 .free{background:var(--accent);color:var(--accent-ink);padding:2px 10px;border-radius:999px;white-space:nowrap}
+  .setup-banner .s2{color:#d8dde3;font-weight:600;margin-top:4px;font-size:.95rem}
+  .plans{display:grid;grid-template-columns:1fr;gap:16px;margin-top:22px}
+  @media(min-width:820px){.plans{grid-template-columns:repeat(3,1fr);align-items:stretch}}
+  .plan{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:24px 22px;display:flex;flex-direction:column;position:relative}
+  .plan.pop{border:3px solid var(--accent);box-shadow:var(--shadow)}
+  .pop-tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--accent-ink);font-weight:900;font-size:.75rem;letter-spacing:.06em;padding:5px 14px;border-radius:999px;white-space:nowrap}
+  .plan .pname{font-weight:900;font-size:1.05rem;color:var(--steel-dark);letter-spacing:.04em;text-transform:uppercase}
+  .plan .price{font-size:2.3rem;font-weight:900;letter-spacing:-.02em;margin-top:6px}
+  .plan .price small{font-size:.95rem;color:var(--muted);font-weight:700}
+  .plan .ptag{color:var(--muted);font-weight:600;font-size:.93rem;margin-top:2px}
+  .plan ul{list-style:none;margin-top:16px;display:grid;gap:10px}
+  .plan li{display:flex;gap:9px;font-weight:700;font-size:.97rem}
+  .plan li::before{content:"✓";color:var(--accent-deep);font-weight:900;flex:none}
+  .plan li.plus{color:var(--muted);font-size:.9rem}
+  .plan li.plus::before{content:"+";color:var(--muted)}
+  .plan .pnote{margin-top:14px;background:#fff8db;border:1.5px solid var(--accent-deep);border-radius:8px;padding:10px 12px;font-weight:800;font-size:.88rem;color:#5c4700}
+  .pay-banner{max-width:820px;margin:14px auto 0;background:#fff8db;border:2px solid var(--accent-deep);color:#4d3a00;border-radius:10px;padding:14px 18px;text-align:center;font-weight:900;font-size:1rem;line-height:1.45}
+  .mode-box{margin-top:14px;background:var(--tint);border:1.5px solid var(--tint2);border-radius:10px;padding:13px 14px}
+  .mode-title{font-weight:900;color:var(--steel-dark);font-size:.98rem}
+  .mode-box p{color:var(--muted);font-weight:700;font-size:.92rem;margin-top:3px}
+  .terms{display:inline-block;margin-top:10px;padding:6px 12px;border-radius:999px;font-weight:900;font-size:.82rem}
+  .terms.trial{background:var(--steel);color:#fff}
+  .terms.pay{background:var(--accent);color:var(--accent-ink)}
+
+
+  /* ---------- comparison table ---------- */
+  .compare-title{font-size:clamp(1.25rem,4vw,1.6rem);font-weight:900;color:var(--steel-dark);text-align:center;margin-top:44px;letter-spacing:.01em;text-transform:uppercase}
+  .compare-wrap{max-width:860px;margin:18px auto 0;background:#fff;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+  table.compare{width:100%;border-collapse:collapse;table-layout:fixed}
+  table.compare col.c-feat{width:40%}
+  table.compare col.c-plan{width:20%}
+  table.compare th,table.compare td{padding:10px 6px;text-align:center;vertical-align:middle;overflow-wrap:break-word}
+  table.compare thead th{background:var(--steel-dark);color:#fff;font-weight:900;font-size:.92rem;line-height:1.25;padding:14px 6px}
+  table.compare thead th small{display:block;font-weight:700;font-size:.76rem;color:#d8dde3;margin-top:2px}
+  table.compare thead th.pro-col{background:var(--accent);color:var(--accent-ink)}
+  table.compare thead th.pro-col small{color:#4d3a00}
+  table.compare thead th:first-child{text-align:left;padding-left:14px}
+  table.compare tbody th{text-align:left;font-weight:800;color:var(--ink);font-size:.88rem;padding-left:14px;line-height:1.3}
+  table.compare tbody tr{border-top:1px solid var(--line)}
+  table.compare tbody tr:nth-child(even){background:#f2f4f6}
+  table.compare td{font-weight:700;font-size:.88rem;color:var(--muted)}
+  table.compare td.pro-col{background:#fff8db}
+  table.compare td .price-cell{color:var(--steel-dark);font-weight:900;font-size:1rem;white-space:nowrap}
+  table.compare td .price-cell small{display:block;color:var(--muted);font-weight:700;font-size:.72rem}
+  table.compare .tick{color:var(--accent-deep);font-weight:900;font-size:1.25rem;line-height:1}
+  table.compare .cross{color:var(--red);font-weight:900;font-size:1.1rem;line-height:1}
+  table.compare .mode-cell{color:var(--steel-dark);font-weight:800;font-size:.8rem;line-height:1.3}
+  table.compare .bill-cell{color:var(--steel-dark);font-weight:800;font-size:.76rem;line-height:1.35}
+  .compare-note{max-width:860px;margin:10px auto 0;text-align:center;color:var(--muted);font-weight:700;font-size:.88rem}
+  @media(min-width:700px){
+    table.compare th,table.compare td{padding:12px 14px}
+    table.compare tbody th{font-size:.97rem;padding-left:20px}
+    table.compare thead th:first-child{padding-left:20px}
+    table.compare td{font-size:.95rem}
+    table.compare .mode-cell{font-size:.88rem}
+    table.compare .bill-cell{font-size:.86rem}
+  }
+
+  /* ---------- why ---------- */
+  .why{display:grid;grid-template-columns:1fr;gap:14px;margin-top:24px}
+  @media(min-width:700px){.why{grid-template-columns:1fr 1fr}}
+  .why-card{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:20px}
+  .why-card .num{width:34px;height:34px;border-radius:6px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:900}
+  .why-card h3{font-size:1.08rem;font-weight:900;color:var(--steel-dark);margin-top:12px}
+  .why-card p{color:var(--muted);font-weight:600;margin-top:4px;font-size:.96rem}
+
+  /* ---------- disclaimer ---------- */
+  .disclaimer-strip{max-width:820px;margin:18px auto 0;background:#fff8db;border:2px solid var(--accent-deep);color:#4d3a00;border-radius:10px;padding:12px 16px;text-align:center;font-weight:800;font-size:.92rem;line-height:1.55}
+  .disclaimer-box{max-width:860px;margin:24px auto 0;background:#fff;border:2px solid var(--accent-deep);border-radius:12px;padding:22px;box-shadow:var(--shadow)}
+  .disclaimer-box h2{text-align:left}
+  .disclaimer-box ul{list-style:none;margin-top:14px;display:grid;gap:11px}
+  .disclaimer-box li{display:flex;gap:9px;font-weight:700;font-size:.97rem;line-height:1.55;color:var(--ink)}
+  .disclaimer-box li::before{content:"\2022";color:var(--accent-deep);font-weight:900;flex:none}
+  footer .fdisclaimer{max-width:820px;margin:14px auto 0;font-size:.86rem;line-height:1.6;color:#c8cfd8;font-weight:700}
+  footer{margin-top:52px;background:var(--steel-dark);color:#d8dde3;padding:36px 0 34px;text-align:center;position:relative}
+  footer::before{content:"";position:absolute;top:0;left:0;right:0;height:9px;background:repeating-linear-gradient(45deg,var(--accent) 0 14px,#171a1f 14px 28px)}
+  footer .fbrand{color:#fff;font-weight:900;font-size:1.1rem}
+  footer p{font-weight:600;font-size:.93rem;margin-top:6px}
+  @media(prefers-reduced-motion:reduce){
+    .tap-btn.pulse,.tap-chip{animation:none}
+    html{scroll-behavior:auto}
+    .bar i{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand"><span class="brand-mark">NM</span><span>NM Enterprises</span><span class="badge" id="badge"></span></div>
+    <nav class="langs" aria-label="Language">
+      <button class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+      <button class="lang-btn" data-lang="hi" aria-pressed="false">हिंदी</button>
+      <button class="lang-btn" data-lang="hing" aria-pressed="false">Hinglish</button>
+      <button class="lang-btn" data-lang="pa" aria-pressed="false">ਪੰਜਾਬੀ</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 id="heroTitle"></h1>
+    <p id="heroSub"></p>
+    <div class="hero-cta">
+      <a class="btn btn-solid" href="#demo" id="startDemo"></a>
+      <a class="btn btn-ghost" href="#plans" id="seePlans"></a>
+    </div>
+    <p class="disclaimer-strip" id="heroDisclaimer"></p>
+  </section>
+
+  <section class="section" id="demo">
+    <h2 id="demoTitle"></h2>
+    <p class="sub" id="demoSub"></p>
+    <div class="chapters" id="chapters"></div>
+    <div class="progress">
+      <div class="progress-meta"><span id="stepMeta"></span><span id="stepPct"></span></div>
+      <div class="bar"><i id="barFill"></i></div>
+    </div>
+    <div class="instr" id="instr"></div>
+    <div class="phone"><div class="screen" id="screen"></div></div>
+    <div class="demo-actions">
+      <button class="restart" id="restartBtn"></button>
+    </div>
+    <p class="disclaimer-strip" id="demoDisclaimer"></p>
+  </section>
+
+  <section class="section" id="plans">
+    <h2 id="plansTitle"></h2>
+    <p class="sub" id="plansSub"></p>
+    <div class="setup-banner">
+      <div class="s1" id="setupLine"></div>
+      <div class="s2" id="setupSub"></div>
+    </div>
+    <div class="pay-banner" id="payBanner"></div>
+    <div class="plans" id="planGrid"></div>
+    <h3 class="compare-title" id="compareTitle"></h3>
+    <div class="compare-wrap" id="compareTable"></div>
+    <p class="compare-note" id="compareNote"></p>
+    <p class="disclaimer-strip" id="plansDisclaimer"></p>
+  </section>
+
+  <section class="section" id="why">
+    <h2 id="whyTitle"></h2>
+    <p class="sub" id="whySub"></p>
+    <div class="why" id="whyGrid"></div>
+  </section>
+
+  <section class="section" id="disclaimer">
+    <div class="disclaimer-box">
+      <h2 id="disclaimerTitle"></h2>
+      <ul id="disclaimerList"></ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">NM Enterprises</div>
+    <p id="footerLine"></p>
+    <p class="fdisclaimer" id="footerDisclaimer"></p>
+  </div>
+</footer>
+
+<script>
+var T = {
+en:{
+  badge:"EXAMPLE DEMO",
+  heroTitle:"Factory accounts, without the register.",
+  heroSub:"Send bill photos, take dealer orders, chase payments — the owner only taps, we do the rest.",
+  startDemo:"▶ Start the demo", seePlans:"See plans",
+  demoTitle:"Try it yourself — tap where it glows",
+  demoSub:"Seven small steps. Exactly how it will work in your factory.",
+  stepOf:function(a,b){return "Step "+a+" of "+b;},
+  tapHere:"👆 TAP HERE", next:"Next step →", seePlansBtn:"See plans ↓",
+  restart:"↺ Restart demo",
+  doneTitle:"Demo complete!",
+  doneSub:"Bill, order, payment, quotation, salary, tender — all from one phone. Now see the plans.",
+  doneK:"Finished",
+  plansTitle:"Simple monthly plans",
+  plansSub:"No big software to learn. Pick a plan, we set everything up for you.",
+  perMonth:"/month", popular:"MOST POPULAR",
+  payBanner:"Payment first, no free trial on Pro and Premium. Free trial is only on Basic.",
+  modes:[
+    ["Semi-automatic","Messages are prepared for you — the owner taps to send.","✓ Free trial available","trial"],
+    ["Fully automatic WhatsApp","On a separate number, orders, reminders and bills go automatically after owner approval.","Payment first • No free trial","pay"],
+    ["Fully automatic WhatsApp","On a separate number, orders, reminders and bills go automatically after owner approval.","Payment first • No free trial","pay"]
+  ],
+  setupLine:'One-time setup ₹4,999 — <span class="free">FREE for first 5 customers</span>',
+  setupSub:"Setup walkthrough is included in every plan. We teach you on call, step by step.",
+  whyTitle:"Why NM Enterprises?",
+  whySub:"Others sell software and leave you to learn it. We do the work with you.",
+  footerLine:"Manufacturer demo • All names and amounts shown are examples.",
+  disclaimerTitle:"Disclaimer \u2014 please read",
+  disclaimerShort:"\u26a0 Disclaimer: This is a demo with example data. We provide a system + accounts-report service, not CA or legal advice. GST return filing is your CA's responsibility. Full disclaimer below \u2193",
+  disclaimerPoints:[
+    "Demo / example data: All names, amounts, rates and dates shown in this demo are examples only \u2014 not real data, and not a promise of profit or any result.",
+    "What we are: We provide a system (semi-automatic / automatic as per plan) and an accounts-report service. We are not a CA (Chartered Accountant) or legal advisor, and this is not tax or legal advice.",
+    "GST return: Filing the GST return is the responsibility of the client's own CA. We will provide a ready report for the CA.",
+    "Tender: We find tenders and share the link, EMD, last date and document checklist. Bidding is done by the client himself \u2014 there is no guarantee of winning or getting the tender.",
+    "Your data, your responsibility: Bills and accounts are prepared from the data given by the client. If the data given is wrong or incomplete, the responsibility is the client's. Please check every bill/report yourself before using or filing it.",
+    "Payment-first plans: On payment-first plans (Pro / Premium), work starts only after payment is received. There is no free trial on these plans."
+  ],
+  tenderNote:"Clear promise: we find the tender and give you the link, EMD, last date and document checklist. Bidding you do yourself — there is no guarantee of getting the tender.",
+  steps:[
+    {chap:"Bill photo",title:"Send the bill photo",instr:"Tap the glowing button. That is all the owner does.",
+     screen:"Today's bills",rows:[["Steel sheet bill","₹48,200"],["Paint bill","₹6,750"],["Transport","₹3,400"]],
+     btn:"📷 Send bill photo",rt:"Accounts ready ✓",
+     lines:["Total cost: ₹58,350","Sale: ₹72,000","Profit: ₹13,650 — clear, same day"]},
+    {chap:"Dealer order",title:"Dealer order at night",instr:"Dealer sends the order at night. Tap to see your morning summary.",
+     screen:"New order • 10:42 PM",rows:[["Dealer","Example Dealer"],["Almirah 6 ft","20 pieces"],["Delivery","Friday"]],
+     btn:"See morning summary",rt:"Morning summary ready ✓",
+     lines:["20 almirahs to make","Material needed is listed","Delivery day: Friday — no confusion"]},
+    {chap:"Payment reminder",title:"Payment pending? One tap",instr:"One week passed, payment still pending. Owner taps once — reminder goes.",
+     screen:"Payment pending",rows:[["Example Dealer","₹72,000"],["Due since","7 days"],["Status","Pending","warn"]],
+     btn:"Send payment reminder",rt:"Reminder ready on WhatsApp ✓",
+     lines:["Polite message written for you","Owner only presses send","No awkward phone call needed"]},
+    {chap:"Quotation",title:"Confirm rate, send quotation",instr:"Rate confirmed first, then quotation goes. No old-rate loss.",
+     screen:"Rate confirmation",rows:[["Today's steel rate","₹72 / kg"],["Almirah weight","48 kg"],["Quoted price","₹6,900 / piece"]],
+     btn:"Confirm rate & send quotation",rt:"Quotation sent ✓",
+     lines:["Price locked on today's rate","Dealer gets it on WhatsApp","Valid for today — written clearly"]},
+    {chap:"GST / normal bill",title:"GST bill or normal bill?",instr:"Owner chooses. Both bills are ready — tap to choose.",
+     screen:"Make the bill",rows:[["Order value","₹72,000"]],
+     choice:[["GST Bill","with GST number"],["Normal Bill","simple bill"]],
+     btn:"Choose bill type",rt:"Bill ready, your choice ✓",
+     lines:["GST bill when dealer asks","Normal bill when he doesn't","Both saved in your records","Your name, logo, company name, address, phone & GST number on the bill \u2014 in both Pro and Premium","Fully customized formal bill, we make it for you \u2014 like billing websites give","Only difference: Pro has a small \u201cPowered by NM Enterprises\u201d watermark footer \u2022 Premium has no watermark"]},
+    {chap:"Worker salary",title:"Worker attendance & salary",instr:"Attendance marked daily, salary ready at month end. Tap to see.",
+     screen:"Worker attendance",rows:[["Present today","8 of 9"],["Absent","1"],["Overtime","2 hours"]],
+     btn:"See salary",rt:"Salary calculated ✓",
+     lines:["Present days counted automatically","Advance already deducted","Balance payable — no register fight"]},
+    {chap:"Tender finder",title:"Tender found for you",instr:"We search tenders for your product. Tap to see the details.",
+     screen:"Tender finder",rows:[["Tender","Almirah supply"],["EMD","₹25,000"],["Last date","28 Dec (example)"]],
+     btn:"See tender details",rt:"Tender details ready ✓",
+     lines:["Direct link to apply","EMD amount and last date","Document checklist, step by step"],
+     note:true}
+  ],
+  plans:[
+    {name:"Basic",price:"₹499",tag:"For small factories starting out",pop:false,feats:[
+      "Send bill photo — accounts done","Cost and profit report","Payment reminder with one owner tap"]},
+    {name:"Pro",price:"₹2,499",tag:"For factories with regular dealers",pop:true,feats:[
+      ["plus","Everything in Basic"],"Dealer order taking","Rate quotation on WhatsApp","Dealer ledger — who owes how much","GST bill or normal bill \u2014 owner chooses. Fully customized formal bill with your name, logo, company name, address, phone & GST number \u2014 we make it for you, like billing websites give (small \u201cPowered by NM Enterprises\u201d watermark footer)"]},
+    {name:"Premium",price:"₹3,999",tag:"Full factory, fully sorted",pop:false,feats:[
+      ["plus","Everything in Pro"],"GST bill or normal bill \u2014 owner chooses. Fully customized formal bill with your name, logo, company name, address, phone & GST number \u2014 we make it for you, like billing websites give, no watermark","CA-ready report","Daily-rate catalogue for dealers","Worker attendance & salary","Tender finder"],note:true}
+  ],
+  compare:{title:"Compare all three plans",feature:"Feature",yes:"Yes",no:"No",
+    labels:["Price","How it works","Free trial","Bill photo accounts","Payment reminder","Dealer order taking","Rate quotation","Dealer ledger","GST / normal bill \u2014 owner chooses","Customized bill \u2014 your name, logo, address, phone, GST number","Bill watermark","CA-ready report","Daily-rate catalogue","Worker attendance & salary","Tender finder","One-time setup"],
+    mode:["Semi-automatic","Fully automatic","Fully automatic"],
+    billMark:["\u2014","Small footer: Powered by NM Enterprises","No watermark"],
+    setupNote:"Setup is FREE for the first 5 customers. Pro and Premium: payment first, no free trial."},
+  why:[
+    ["Owner only sends a bill photo","No typing, no register, no computer needed. Photo bhejo, kaam khatm."],
+    ["We do the accounts","Cost, profit, ledger — our team prepares it and sends your report."],
+    ["Support in your language","English, Hindi, Hinglish or Punjabi — talk the way you talk at home."],
+    ["Setup walkthrough in every plan","Basic or Premium, we set it up and teach you on call, step by step."]
+  ]
+},
+hi:{
+  badge:"उदाहरण डेमो",
+  heroTitle:"फैक्ट्री का हिसाब, बिना रजिस्टर के।",
+  heroSub:"बिल की फोटो भेजो, डीलर का ऑर्डर लो, पेमेंट का रिमाइंडर भेजो — मालिक सिर्फ टैप करे, बाकी काम हमारा।",
+  startDemo:"▶ डेमो शुरू करो", seePlans:"प्लान देखो",
+  demoTitle:"खुद करके देखो — जहाँ चमके, वहाँ टैप करो",
+  demoSub:"सात छोटे स्टेप। आपकी फैक्ट्री में भी बिल्कुल ऐसे ही चलेगा।",
+  stepOf:function(a,b){return "स्टेप "+a+" / "+b;},
+  tapHere:"👆 यहाँ टैप करो", next:"अगला स्टेप →", seePlansBtn:"प्लान देखो ↓",
+  restart:"↺ डेमो फिर से शुरू करो",
+  doneTitle:"डेमो पूरा हुआ!",
+  doneSub:"बिल, ऑर्डर, पेमेंट, कोटेशन, सैलरी, टेंडर — सब एक फोन से। अब प्लान देखो।",
+  doneK:"पूरा हुआ",
+  plansTitle:"आसान मासिक प्लान",
+  plansSub:"कोई बड़ा सॉफ्टवेयर सीखना नहीं है। प्लान चुनो, सेटअप हम करके देंगे।",
+  perMonth:"/महीना", popular:"सबसे लोकप्रिय",
+  payBanner:"Payment first, no free trial on Pro and Premium — Pro और Premium में पहले पेमेंट, फ्री ट्रायल नहीं। फ्री ट्रायल सिर्फ Basic पर है।",
+  modes:[
+    ["सेमी-ऑटोमैटिक","मैसेज तैयार मिलेगा — मालिक टैप करके भेजेगा।","✓ फ्री ट्रायल मिलेगा","trial"],
+    ["पूरी तरह ऑटोमैटिक WhatsApp","अलग नंबर से ऑर्डर, रिमाइंडर और बिल खुद जाएगा — मालिक की मंज़ूरी के बाद।","पहले पेमेंट • फ्री ट्रायल नहीं","pay"],
+    ["पूरी तरह ऑटोमैटिक WhatsApp","अलग नंबर से ऑर्डर, रिमाइंडर और बिल खुद जाएगा — मालिक की मंज़ूरी के बाद।","पहले पेमेंट • फ्री ट्रायल नहीं","pay"]
+  ],
+  setupLine:'एक बार का सेटअप ₹4,999 — <span class="free">पहले 5 ग्राहकों के लिए FREE</span>',
+  setupSub:"सेटअप वॉकथ्रू हर प्लान में शामिल है। हम कॉल पर स्टेप-बाय-स्टेप सिखाएँगे।",
+  whyTitle:"NM Enterprises ही क्यों?",
+  whySub:"दूसरे सॉफ्टवेयर बेचकर छोड़ देते हैं। हम आपके साथ काम करते हैं।",
+  footerLine:"मैन्युफैक्चरर डेमो • दिखाए गए सभी नाम और रकम उदाहरण हैं।",
+  disclaimerTitle:"अस्वीकरण (Disclaimer) \u2014 कृपया पढ़ें",
+  disclaimerShort:"\u26a0 अस्वीकरण: यह उदाहरण डेटा वाला डेमो है। हम सिस्टम + हिसाब-रिपोर्ट सर्विस देते हैं, CA या कानूनी सलाह नहीं। GST रिटर्न फाइल करना आपके CA की ज़िम्मेदारी है। पूरा अस्वीकरण नीचे है \u2193",
+  disclaimerPoints:[
+    "डेमो / उदाहरण डेटा: इस डेमो में दिखाए गए सभी नाम, रकम, रेट और तारीखें सिर्फ उदाहरण हैं \u2014 यह असली डेटा नहीं है और मुनाफे या नतीजे का कोई वादा नहीं है।",
+    "हम क्या हैं: हम सिस्टम (प्लान के हिसाब से सेमी-ऑटोमैटिक / ऑटोमैटिक) और हिसाब-रिपोर्ट सर्विस देते हैं। हम CA (चार्टर्ड अकाउंटेंट) या कानूनी सलाहकार नहीं हैं, और यह टैक्स या कानूनी सलाह नहीं है।",
+    "GST रिटर्न: GST रिटर्न फाइल करना क्लाइंट के अपने CA की ज़िम्मेदारी है। हम CA के लिए तैयार रिपोर्ट देंगे।",
+    "टेंडर: हम टेंडर ढूँढकर लिंक, EMD, आखिरी तारीख और डॉक्यूमेंट चेकलिस्ट बताएंगे। बिडिंग क्लाइंट को खुद करनी होगी \u2014 टेंडर जीतने/मिलने की कोई गारंटी नहीं है।",
+    "आपका डेटा, आपकी ज़िम्मेदारी: बिल और हिसाब क्लाइंट के दिए गए डेटा से बनता है। दिया गया डेटा गलत या अधूरा हो तो उसकी ज़िम्मेदारी क्लाइंट की होगी। हर बिल/रिपोर्ट इस्तेमाल या फाइल करने से पहले खुद जाँच लें।",
+    "पहले पेमेंट वाले प्लान: पहले पेमेंट वाले प्लान (Pro / Premium) में पेमेंट मिलने के बाद ही काम शुरू होगा। इन प्लान पर फ्री ट्रायल नहीं है।"
+  ],
+  tenderNote:"साफ वादा: हम टेंडर ढूँढकर लिंक, EMD, आखिरी तारीख और डॉक्यूमेंट चेकलिस्ट देंगे। बिडिंग आपको खुद करनी होगी — टेंडर मिलने की कोई गारंटी नहीं है।",
+  steps:[
+    {chap:"बिल फोटो",title:"बिल की फोटो भेजो",instr:"चमकते बटन पर टैप करो। मालिक को बस इतना ही करना है।",
+     screen:"आज के बिल",rows:[["स्टील शीट बिल","₹48,200"],["पेंट बिल","₹6,750"],["ट्रांसपोर्ट","₹3,400"]],
+     btn:"📷 बिल की फोटो भेजो",rt:"हिसाब तैयार ✓",
+     lines:["कुल लागत: ₹58,350","बिक्री: ₹72,000","मुनाफा: ₹13,650 — उसी दिन साफ"]},
+    {chap:"डीलर ऑर्डर",title:"रात को डीलर का ऑर्डर",instr:"डीलर रात को ऑर्डर भेजता है। सुबह की समरी देखने के लिए टैप करो।",
+     screen:"नया ऑर्डर • रात 10:42",rows:[["डीलर","उदाहरण डीलर"],["अलमारी 6 फुट","20 पीस"],["डिलीवरी","शुक्रवार"]],
+     btn:"सुबह की समरी देखो",rt:"सुबह की समरी तैयार ✓",
+     lines:["20 अलमारियाँ बनानी हैं","कितना माल लगेगा, लिस्ट तैयार","डिलीवरी शुक्रवार — कोई कन्फ्यूजन नहीं"]},
+    {chap:"पेमेंट रिमाइंडर",title:"पेमेंट बाकी? एक टैप",instr:"एक हफ्ता हो गया, पेमेंट बाकी है। मालिक एक टैप करे — रिमाइंडर चला गया।",
+     screen:"पेमेंट बाकी है",rows:[["उदाहरण डीलर","₹72,000"],["बकाया कब से","7 दिन"],["स्थिति","बाकी है","warn"]],
+     btn:"पेमेंट रिमाइंडर भेजो",rt:"WhatsApp पर रिमाइंडर तैयार ✓",
+     lines:["विनम्र मैसेज लिखा हुआ मिलेगा","मालिक को सिर्फ सेंड दबाना है","अजीब फोन कॉल की जरूरत नहीं"]},
+    {chap:"कोटेशन",title:"रेट कन्फर्म करो, कोटेशन भेजो",instr:"पहले रेट कन्फर्म, फिर कोटेशन। पुराने रेट का नुकसान नहीं।",
+     screen:"रेट कन्फर्मेशन",rows:[["आज का स्टील रेट","₹72 / किलो"],["अलमारी का वजन","48 किलो"],["कोट किया दाम","₹6,900 / पीस"]],
+     btn:"रेट कन्फर्म करके कोटेशन भेजो",rt:"कोटेशन भेज दिया ✓",
+     lines:["दाम आज के रेट पर लॉक","डीलर को WhatsApp पर मिला","सिर्फ आज के लिए मान्य — साफ लिखा"]},
+    {chap:"GST / नॉर्मल बिल",title:"GST बिल या नॉर्मल बिल?",instr:"मालिक खुद चुने। दोनों बिल तैयार हैं — चुनने के लिए टैप करो।",
+     screen:"बिल बनाओ",rows:[["ऑर्डर की रकम","₹72,000"]],
+     choice:[["GST बिल","GST नंबर के साथ"],["नॉर्मल बिल","सादा बिल"]],
+     btn:"बिल का प्रकार चुनो",rt:"बिल तैयार, आपकी पसंद ✓",
+     lines:["डीलर मांगे तो GST बिल","न मांगे तो नॉर्मल बिल","दोनों आपके रिकॉर्ड में सेव","आपका नाम, लोगो, कंपनी का नाम, पता, फोन और GST नंबर बिल पर आएगा \u2014 Pro और Premium दोनों में","पूरा कस्टमाइज़्ड फॉर्मल बिल, हम बनाकर देंगे \u2014 जैसे बिलिंग वेबसाइट देती है","फर्क सिर्फ इतना: Pro में छोटा \u201cPowered by NM Enterprises\u201d वॉटरमार्क फुटर \u2022 Premium में कोई वॉटरमार्क नहीं"]},
+    {chap:"वर्कर सैलरी",title:"वर्कर हाजिरी और सैलरी",instr:"रोज हाजिरी लगेगी, महीने के अंत में सैलरी तैयार। देखने के लिए टैप करो।",
+     screen:"वर्कर हाजिरी",rows:[["आज हाजिर","9 में से 8"],["गैरहाजिर","1"],["ओवरटाइम","2 घंटे"]],
+     btn:"सैलरी देखो",rt:"सैलरी का हिसाब तैयार ✓",
+     lines:["हाजिरी के दिन अपने आप गिने गए","एडवांस पहले ही घटा दिया","देने वाली रकम साफ — रजिस्टर की लड़ाई नहीं"]},
+    {chap:"टेंडर फाइंडर",title:"आपके लिए टेंडर ढूँढा",instr:"हम आपके प्रोडक्ट के टेंडर ढूँढते हैं। जानकारी देखने के लिए टैप करो।",
+     screen:"टेंडर फाइंडर",rows:[["टेंडर","अलमारी सप्लाई"],["EMD","₹25,000"],["आखिरी तारीख","28 दिसंबर (उदाहरण)"]],
+     btn:"टेंडर की जानकारी देखो",rt:"टेंडर की जानकारी तैयार ✓",
+     lines:["अप्लाई करने का सीधा लिंक","EMD की रकम और आखिरी तारीख","डॉक्यूमेंट चेकलिस्ट, स्टेप-बाय-स्टेप"],
+     note:true}
+  ],
+  plans:[
+    {name:"Basic",price:"₹499",tag:"शुरुआत करने वाली छोटी फैक्ट्री के लिए",pop:false,feats:[
+      "बिल की फोटो भेजो — हिसाब तैयार","लागत और मुनाफे की रिपोर्ट","मालिक के एक टैप से पेमेंट रिमाइंडर"]},
+    {name:"Pro",price:"₹2,499",tag:"नियमित डीलर वाली फैक्ट्री के लिए",pop:true,feats:[
+      ["plus","Basic की सब सुविधा"],"डीलर ऑर्डर लेना","WhatsApp पर रेट कोटेशन","डीलर लेजर — किसका कितना बाकी","GST बिल या नॉर्मल बिल \u2014 मालिक चुने। आपका नाम, लोगो, कंपनी का नाम, पता, फोन और GST नंबर वाला पूरा कस्टमाइज़्ड फॉर्मल बिल हम बनाकर देंगे, जैसे बिलिंग वेबसाइट देती है (छोटा \u201cPowered by NM Enterprises\u201d वॉटरमार्क फुटर)"]},
+    {name:"Premium",price:"₹3,999",tag:"पूरी फैक्ट्री, पूरी तरह सॉर्टेड",pop:false,feats:[
+      ["plus","Pro की सब सुविधा"],"GST बिल या नॉर्मल बिल \u2014 मालिक चुने। आपका नाम, लोगो, कंपनी का नाम, पता, फोन और GST नंबर वाला पूरा कस्टमाइज़्ड फॉर्मल बिल हम बनाकर देंगे, जैसे बिलिंग वेबसाइट देती है, कोई वॉटरमार्क नहीं","CA के लिए तैयार रिपोर्ट","डीलर के लिए डेली-रेट कैटलॉग","वर्कर हाजिरी और सैलरी","टेंडर फाइंडर"],note:true}
+  ],
+  compare:{title:"तीनों प्लान की तुलना",feature:"सुविधा",yes:"हाँ",no:"नहीं",
+    labels:["दाम","काम कैसे होगा","फ्री ट्रायल","बिल फोटो हिसाब","पेमेंट रिमाइंडर","डीलर ऑर्डर लेना","रेट कोटेशन","डीलर लेजर","GST / नॉर्मल बिल \u2014 मालिक चुने","कस्टमाइज़्ड बिल \u2014 आपका नाम, लोगो, पता, फोन, GST नंबर","बिल वॉटरमार्क","CA के लिए तैयार रिपोर्ट","डेली-रेट कैटलॉग","वर्कर हाजिरी और सैलरी","टेंडर फाइंडर","एक बार का सेटअप"],
+    mode:["सेमी-ऑटोमैटिक","पूरी तरह ऑटोमैटिक","पूरी तरह ऑटोमैटिक"],
+    billMark:["\u2014","छोटा फुटर: Powered by NM Enterprises","कोई वॉटरमार्क नहीं"],
+    setupNote:"पहले 5 ग्राहकों के लिए सेटअप FREE। Pro और Premium में पहले पेमेंट, फ्री ट्रायल नहीं।"},
+  why:[
+    ["मालिक सिर्फ बिल की फोटो भेजे","टाइपिंग नहीं, रजिस्टर नहीं, कंप्यूटर नहीं। फोटो भेजो, काम खत्म।"],
+    ["हिसाब हम करते हैं","लागत, मुनाफा, लेजर — हमारी टीम तैयार करके रिपोर्ट भेजेगी।"],
+    ["सपोर्ट आपकी भाषा में","English, हिंदी, Hinglish या पंजाबी — जैसे घर में बात करते हो, वैसे ही।"],
+    ["सेटअप वॉकथ्रू हर प्लान में","Basic हो या Premium, सेटअप करके कॉल पर स्टेप-बाय-स्टेप सिखाएँगे।"]
+  ]
+},
+hing:{
+  badge:"EXAMPLE DEMO",
+  heroTitle:"Factory ka hisaab, bina register ke.",
+  heroSub:"Bill ki photo bhejo, dealer ka order lo, payment reminder bhejo — owner sirf tap kare, baaki kaam hamara.",
+  startDemo:"▶ Demo shuru karo", seePlans:"Plan dekho",
+  demoTitle:"Khud karke dekho — jahan chamke, wahan tap karo",
+  demoSub:"Saat chhote step. Aapki factory me bhi bilkul aise hi chalega.",
+  stepOf:function(a,b){return "Step "+a+" / "+b;},
+  tapHere:"👆 TAP HERE", next:"Agla step →", seePlansBtn:"Plan dekho ↓",
+  restart:"↺ Demo phir se shuru karo",
+  doneTitle:"Demo pura ho gaya!",
+  doneSub:"Bill, order, payment, quotation, salary, tender — sab ek phone se. Ab plan dekho.",
+  doneK:"Pura hua",
+  plansTitle:"Asaan monthly plan",
+  plansSub:"Koi bada software seekhna nahi hai. Plan chuno, setup hum karke denge.",
+  perMonth:"/month", popular:"SABSE POPULAR",
+  payBanner:"Payment first, no free trial on Pro and Premium — Pro/Premium me payment pehle, free trial nahi. Free trial sirf Basic par hai.",
+  modes:[
+    ["Semi-automatic","Message ready milega — owner tap karke bhejega.","✓ Free trial milega","trial"],
+    ["Fully automatic WhatsApp","Alag number se order, reminder aur bill khud jayega — owner approval ke baad.","Payment pehle • Free trial nahi","pay"],
+    ["Fully automatic WhatsApp","Alag number se order, reminder aur bill khud jayega — owner approval ke baad.","Payment pehle • Free trial nahi","pay"]
+  ],
+  setupLine:'Ek baar ka setup ₹4,999 — <span class="free">pehle 5 customer ke liye FREE</span>',
+  setupSub:"Setup walkthrough har plan me hai. Hum call par step-by-step sikhayenge.",
+  whyTitle:"NM Enterprises hi kyun?",
+  whySub:"Dusre software bech ke chhod dete hain. Hum aapke saath kaam karte hain.",
+  footerLine:"Manufacturer demo • Dikhaye gaye sab naam aur rakam example hain.",
+  disclaimerTitle:"Disclaimer \u2014 please padho",
+  disclaimerShort:"\u26a0 Disclaimer: Ye example data wala demo hai. Hum system + hisaab-report service dete hain, CA ya legal advice nahi. GST return file karna aapke CA ki zimmedari hai. Poora disclaimer neeche hai \u2193",
+  disclaimerPoints:[
+    "Demo / example data: Is demo me dikhaye gaye sab naam, rakam, rate aur date sirf example hain \u2014 ye asli data nahi hai aur profit ya result ka koi vaada nahi hai.",
+    "Hum kya hain: Hum system (plan ke hisaab se semi-automatic / automatic) aur hisaab-report service dete hain. Hum CA ya legal advisor nahi hain, aur ye tax ya legal advice nahi hai.",
+    "GST return: GST return file karna client ke apne CA ki zimmedari hai. Hum CA ke liye ready report denge.",
+    "Tender: Hum tender dhund ke link, EMD, last date aur document checklist batayenge. Bidding client khud karega \u2014 tender jeetne/milne ki koi guarantee nahi hai.",
+    "Aapka data, aapki zimmedari: Bill aur hisaab client ke diye data par banta hai. Diya gaya data galat ya adhoora ho to uski zimmedari client ki hogi. Har bill/report use ya file karne se pehle khud check kar lo.",
+    "Payment pehle wale plan: Payment pehle wale plan (Pro / Premium) me payment milne ke baad hi kaam shuru hoga. In plan par free trial nahi hai."
+  ],
+  tenderNote:"Saaf vaada: hum tender dhund ke link, EMD, last date aur document checklist denge. Bidding aapko khud karni hogi — tender milne ki koi guarantee nahi hai.",
+  steps:[
+    {chap:"Bill photo",title:"Bill ki photo bhejo",instr:"Chamakte button par tap karo. Owner ko bas itna hi karna hai.",
+     screen:"Aaj ke bill",rows:[["Steel sheet bill","₹48,200"],["Paint bill","₹6,750"],["Transport","₹3,400"]],
+     btn:"📷 Bill ki photo bhejo",rt:"Hisaab ready ✓",
+     lines:["Total cost: ₹58,350","Sale: ₹72,000","Profit: ₹13,650 — usi din saaf"]},
+    {chap:"Dealer order",title:"Raat ko dealer ka order",instr:"Dealer raat ko order bhejta hai. Subah ki summary dekhne ke liye tap karo.",
+     screen:"Naya order • raat 10:42",rows:[["Dealer","Example Dealer"],["Almirah 6 ft","20 piece"],["Delivery","Friday"]],
+     btn:"Subah ki summary dekho",rt:"Subah ki summary ready ✓",
+     lines:["20 almirah banani hain","Kitna maal lagega, list ready","Delivery Friday — koi confusion nahi"]},
+    {chap:"Payment reminder",title:"Payment baki? Ek tap",instr:"Ek hafta ho gaya, payment baki hai. Owner ek tap kare — reminder chala gaya.",
+     screen:"Payment baki hai",rows:[["Example Dealer","₹72,000"],["Baki kab se","7 din"],["Status","Pending","warn"]],
+     btn:"Payment reminder bhejo",rt:"WhatsApp par reminder ready ✓",
+     lines:["Polite message likha hua milega","Owner ko sirf send dabana hai","Ajeeb phone call ki zaroorat nahi"]},
+    {chap:"Quotation",title:"Rate confirm karo, quotation bhejo",instr:"Pehle rate confirm, phir quotation. Purane rate ka loss nahi.",
+     screen:"Rate confirmation",rows:[["Aaj ka steel rate","₹72 / kg"],["Almirah ka weight","48 kg"],["Quote kiya daam","₹6,900 / piece"]],
+     btn:"Rate confirm karke quotation bhejo",rt:"Quotation bhej diya ✓",
+     lines:["Daam aaj ke rate par lock","Dealer ko WhatsApp par mila","Sirf aaj ke liye valid — saaf likha"]},
+    {chap:"GST / normal bill",title:"GST bill ya normal bill?",instr:"Owner khud choose kare. Dono bill ready hain — choose karne ke liye tap karo.",
+     screen:"Bill banao",rows:[["Order ki rakam","₹72,000"]],
+     choice:[["GST Bill","GST number ke saath"],["Normal Bill","saada bill"]],
+     btn:"Bill type choose karo",rt:"Bill ready, aapki pasand ✓",
+     lines:["Dealer mange to GST bill","Na mange to normal bill","Dono aapke record me save","Aapka naam, logo, company ka naam, address, phone aur GST number bill par ayega \u2014 Pro aur Premium dono me","Pura customized formal bill, hum bana kar denge \u2014 jaise billing website deti hai","Fark sirf itna: Pro me chhota \u201cPowered by NM Enterprises\u201d watermark footer \u2022 Premium me koi watermark nahi"]},
+    {chap:"Worker salary",title:"Worker attendance aur salary",instr:"Roz attendance lagegi, month end par salary ready. Dekhne ke liye tap karo.",
+     screen:"Worker attendance",rows:[["Aaj present","9 me se 8"],["Absent","1"],["Overtime","2 ghante"]],
+     btn:"Salary dekho",rt:"Salary ka hisaab ready ✓",
+     lines:["Present din apne aap gine gaye","Advance pehle hi ghata diya","Dene wali rakam saaf — register ki ladai nahi"]},
+    {chap:"Tender finder",title:"Aapke liye tender dhunda",instr:"Hum aapke product ke tender dhundte hain. Detail dekhne ke liye tap karo.",
+     screen:"Tender finder",rows:[["Tender","Almirah supply"],["EMD","₹25,000"],["Last date","28 Dec (example)"]],
+     btn:"Tender ki detail dekho",rt:"Tender ki detail ready ✓",
+     lines:["Apply karne ka seedha link","EMD ki rakam aur last date","Document checklist, step-by-step"],
+     note:true}
+  ],
+  plans:[
+    {name:"Basic",price:"₹499",tag:"Shuruaat karne wali chhoti factory ke liye",pop:false,feats:[
+      "Bill ki photo bhejo — hisaab ready","Cost aur profit ki report","Owner ke ek tap se payment reminder"]},
+    {name:"Pro",price:"₹2,499",tag:"Regular dealer wali factory ke liye",pop:true,feats:[
+      ["plus","Basic ki sab suvidha"],"Dealer order lena","WhatsApp par rate quotation","Dealer ledger — kiska kitna baki","GST bill ya normal bill \u2014 owner choose kare. Aapka naam, logo, company ka naam, address, phone aur GST number wala pura customized formal bill hum bana kar denge, jaise billing website deti hai (chhota \u201cPowered by NM Enterprises\u201d watermark footer)"]},
+    {name:"Premium",price:"₹3,999",tag:"Puri factory, puri tarah sorted",pop:false,feats:[
+      ["plus","Pro ki sab suvidha"],"GST bill ya normal bill \u2014 owner choose kare. Aapka naam, logo, company ka naam, address, phone aur GST number wala pura customized formal bill hum bana kar denge, jaise billing website deti hai, koi watermark nahi","CA ke liye ready report","Dealer ke liye daily-rate catalogue","Worker attendance aur salary","Tender finder"],note:true}
+  ],
+  compare:{title:"Teeno plan ki tulna",feature:"Feature",yes:"Haan",no:"Nahi",
+    labels:["Price","Kaam kaise hoga","Free trial","Bill photo hisaab","Payment reminder","Dealer order lena","Rate quotation","Dealer ledger","GST / normal bill \u2014 owner choose kare","Customized bill \u2014 aapka naam, logo, address, phone, GST number","Bill watermark","CA ke liye ready report","Daily-rate catalogue","Worker attendance aur salary","Tender finder","Ek baar ka setup"],
+    mode:["Semi-automatic","Fully automatic","Fully automatic"],
+    billMark:["\u2014","Chhota footer: Powered by NM Enterprises","Koi watermark nahi"],
+    setupNote:"Pehle 5 customer ke liye setup FREE. Pro aur Premium me payment pehle, free trial nahi."},
+  why:[
+    ["Owner sirf bill ki photo bheje","Typing nahi, register nahi, computer nahi. Photo bhejo, kaam khatm."],
+    ["Hisaab hum karte hain","Cost, profit, ledger — hamari team ready karke report bhejegi."],
+    ["Support aapki bhasha me","English, Hindi, Hinglish ya Punjabi — jaise ghar me baat karte ho, waise hi."],
+    ["Setup walkthrough har plan me","Basic ho ya Premium, setup karke call par step-by-step sikhayenge."]
+  ]
+},
+pa:{
+  badge:"ਉਦਾਹਰਣ ਡੈਮੋ",
+  heroTitle:"ਫੈਕਟਰੀ ਦਾ ਹਿਸਾਬ, ਬਿਨਾਂ ਰਜਿਸਟਰ ਦੇ।",
+  heroSub:"ਬਿਲ ਦੀ ਫੋਟੋ ਭੇਜੋ, ਡੀਲਰ ਦਾ ਆਰਡਰ ਲਓ, ਪੇਮੈਂਟ ਦਾ ਰਿਮਾਈਂਡਰ ਭੇਜੋ — ਮਾਲਕ ਸਿਰਫ਼ ਟੈਪ ਕਰੇ, ਬਾਕੀ ਕੰਮ ਸਾਡਾ।",
+  startDemo:"▶ ਡੈਮੋ ਸ਼ੁਰੂ ਕਰੋ", seePlans:"ਪਲਾਨ ਵੇਖੋ",
+  demoTitle:"ਖੁਦ ਕਰਕੇ ਵੇਖੋ — ਜਿੱਥੇ ਚਮਕੇ, ਉੱਥੇ ਟੈਪ ਕਰੋ",
+  demoSub:"ਸੱਤ ਛੋਟੇ ਸਟੈਪ। ਤੁਹਾਡੀ ਫੈਕਟਰੀ ਵਿੱਚ ਵੀ ਬਿਲਕੁਲ ਇਵੇਂ ਹੀ ਚੱਲੇਗਾ।",
+  stepOf:function(a,b){return "ਸਟੈਪ "+a+" / "+b;},
+  tapHere:"👆 ਇੱਥੇ ਟੈਪ ਕਰੋ", next:"ਅਗਲਾ ਸਟੈਪ →", seePlansBtn:"ਪਲਾਨ ਵੇਖੋ ↓",
+  restart:"↺ ਡੈਮੋ ਫਿਰ ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ",
+  doneTitle:"ਡੈਮੋ ਪੂਰਾ ਹੋ ਗਿਆ!",
+  doneSub:"ਬਿਲ, ਆਰਡਰ, ਪੇਮੈਂਟ, ਕੋਟੇਸ਼ਨ, ਸੈਲਰੀ, ਟੈਂਡਰ — ਸਭ ਇੱਕ ਫੋਨ ਤੋਂ। ਹੁਣ ਪਲਾਨ ਵੇਖੋ।",
+  doneK:"ਪੂਰਾ ਹੋਇਆ",
+  plansTitle:"ਸੌਖੇ ਮਹੀਨਾਵਾਰ ਪਲਾਨ",
+  plansSub:"ਕੋਈ ਵੱਡਾ ਸਾਫਟਵੇਅਰ ਸਿੱਖਣਾ ਨਹੀਂ ਹੈ। ਪਲਾਨ ਚੁਣੋ, ਸੈੱਟਅੱਪ ਅਸੀਂ ਕਰਕੇ ਦਿਆਂਗੇ।",
+  perMonth:"/ਮਹੀਨਾ", popular:"ਸਭ ਤੋਂ ਮਸ਼ਹੂਰ",
+  payBanner:"Payment first, no free trial on Pro and Premium — Pro ਅਤੇ Premium ਵਿੱਚ ਪਹਿਲਾਂ ਪੇਮੈਂਟ, ਫਰੀ ਟਰਾਇਲ ਨਹੀਂ। ਫਰੀ ਟਰਾਇਲ ਸਿਰਫ਼ Basic ’ਤੇ ਹੈ।",
+  modes:[
+    ["ਸੈਮੀ-ਆਟੋਮੈਟਿਕ","ਮੈਸੇਜ ਤਿਆਰ ਮਿਲੇਗਾ — ਮਾਲਕ ਟੈਪ ਕਰਕੇ ਭੇਜੇਗਾ।","✓ ਫਰੀ ਟਰਾਇਲ ਮਿਲੇਗਾ","trial"],
+    ["ਪੂਰੀ ਤਰ੍ਹਾਂ ਆਟੋਮੈਟਿਕ WhatsApp","ਅਲੱਗ ਨੰਬਰ ਤੋਂ ਆਰਡਰ, ਰਿਮਾਈਂਡਰ ਅਤੇ ਬਿਲ ਖੁਦ ਜਾਵੇਗਾ — ਮਾਲਕ ਦੀ ਮਨਜ਼ੂਰੀ ਤੋਂ ਬਾਅਦ।","ਪਹਿਲਾਂ ਪੇਮੈਂਟ • ਫਰੀ ਟਰਾਇਲ ਨਹੀਂ","pay"],
+    ["ਪੂਰੀ ਤਰ੍ਹਾਂ ਆਟੋਮੈਟਿਕ WhatsApp","ਅਲੱਗ ਨੰਬਰ ਤੋਂ ਆਰਡਰ, ਰਿਮਾਈਂਡਰ ਅਤੇ ਬਿਲ ਖੁਦ ਜਾਵੇਗਾ — ਮਾਲਕ ਦੀ ਮਨਜ਼ੂਰੀ ਤੋਂ ਬਾਅਦ।","ਪਹਿਲਾਂ ਪੇਮੈਂਟ • ਫਰੀ ਟਰਾਇਲ ਨਹੀਂ","pay"]
+  ],
+  setupLine:'ਇੱਕ ਵਾਰ ਦਾ ਸੈੱਟਅੱਪ ₹4,999 — <span class="free">ਪਹਿਲੇ 5 ਗਾਹਕਾਂ ਲਈ FREE</span>',
+  setupSub:"ਸੈੱਟਅੱਪ ਵਾਕਥਰੂ ਹਰ ਪਲਾਨ ਵਿੱਚ ਸ਼ਾਮਲ ਹੈ। ਅਸੀਂ ਕਾਲ ’ਤੇ ਸਟੈਪ-ਬਾਈ-ਸਟੈਪ ਸਿਖਾਵਾਂਗੇ।",
+  whyTitle:"NM Enterprises ਹੀ ਕਿਉਂ?",
+  whySub:"ਦੂਸਰੇ ਸਾਫਟਵੇਅਰ ਵੇਚ ਕੇ ਛੱਡ ਦਿੰਦੇ ਹਨ। ਅਸੀਂ ਤੁਹਾਡੇ ਨਾਲ ਕੰਮ ਕਰਦੇ ਹਾਂ।",
+  footerLine:"ਮੈਨੂਫੈਕਚਰਰ ਡੈਮੋ • ਦਿਖਾਏ ਗਏ ਸਾਰੇ ਨਾਂ ਅਤੇ ਰਕਮਾਂ ਉਦਾਹਰਣ ਹਨ।",
+  disclaimerTitle:"ਅਸਵੀਕਰਣ (Disclaimer) \u2014 ਕਿਰਪਾ ਕਰਕੇ ਪੜ੍ਹੋ",
+  disclaimerShort:"\u26a0 ਅਸਵੀਕਰਣ: ਇਹ ਉਦਾਹਰਣ ਡੇਟਾ ਵਾਲਾ ਡੈਮੋ ਹੈ। ਅਸੀਂ ਸਿਸਟਮ + ਹਿਸਾਬ-ਰਿਪੋਰਟ ਸਰਵਿਸ ਦਿੰਦੇ ਹਾਂ, CA ਜਾਂ ਕਾਨੂੰਨੀ ਸਲਾਹ ਨਹੀਂ। GST ਰਿਟਰਨ ਫਾਈਲ ਕਰਨਾ ਤੁਹਾਡੇ CA ਦੀ ਜ਼ਿੰਮੇਵਾਰੀ ਹੈ। ਪੂਰਾ ਅਸਵੀਕਰਣ ਹੇਠਾਂ ਹੈ \u2193",
+  disclaimerPoints:[
+    "ਡੈਮੋ / ਉਦਾਹਰਣ ਡੇਟਾ: ਇਸ ਡੈਮੋ ਵਿੱਚ ਦਿਖਾਏ ਗਏ ਸਾਰੇ ਨਾਂ, ਰਕਮਾਂ, ਰੇਟ ਅਤੇ ਤਾਰੀਖ਼ਾਂ ਸਿਰਫ਼ ਉਦਾਹਰਣ ਹਨ \u2014 ਇਹ ਅਸਲੀ ਡੇਟਾ ਨਹੀਂ ਹੈ ਅਤੇ ਮੁਨਾਫ਼ੇ ਜਾਂ ਨਤੀਜੇ ਦਾ ਕੋਈ ਵਾਅਦਾ ਨਹੀਂ ਹੈ।",
+    "ਅਸੀਂ ਕੀ ਹਾਂ: ਅਸੀਂ ਸਿਸਟਮ (ਪਲਾਨ ਦੇ ਹਿਸਾਬ ਨਾਲ ਸੈਮੀ-ਆਟੋਮੈਟਿਕ / ਆਟੋਮੈਟਿਕ) ਅਤੇ ਹਿਸਾਬ-ਰਿਪੋਰਟ ਸਰਵਿਸ ਦਿੰਦੇ ਹਾਂ। ਅਸੀਂ CA (ਚਾਰਟਰਡ ਅਕਾਊਂਟੈਂਟ) ਜਾਂ ਕਾਨੂੰਨੀ ਸਲਾਹਕਾਰ ਨਹੀਂ ਹਾਂ, ਅਤੇ ਇਹ ਟੈਕਸ ਜਾਂ ਕਾਨੂੰਨੀ ਸਲਾਹ ਨਹੀਂ ਹੈ।",
+    "GST ਰਿਟਰਨ: GST ਰਿਟਰਨ ਫਾਈਲ ਕਰਨਾ ਕਲਾਇੰਟ ਦੇ ਆਪਣੇ CA ਦੀ ਜ਼ਿੰਮੇਵਾਰੀ ਹੈ। ਅਸੀਂ CA ਲਈ ਤਿਆਰ ਰਿਪੋਰਟ ਦਿਆਂਗੇ।",
+    "ਟੈਂਡਰ: ਅਸੀਂ ਟੈਂਡਰ ਲੱਭ ਕੇ ਲਿੰਕ, EMD, ਆਖਰੀ ਤਾਰੀਖ਼ ਅਤੇ ਡੌਕੂਮੈਂਟ ਚੈਕਲਿਸਟ ਦੱਸਾਂਗੇ। ਬਿਡਿੰਗ ਕਲਾਇੰਟ ਨੂੰ ਖੁਦ ਕਰਨੀ ਹੋਵੇਗੀ \u2014 ਟੈਂਡਰ ਜਿੱਤਣ/ਮਿਲਣ ਦੀ ਕੋਈ ਗਾਰੰਟੀ ਨਹੀਂ ਹੈ।",
+    "ਤੁਹਾਡਾ ਡੇਟਾ, ਤੁਹਾਡੀ ਜ਼ਿੰਮੇਵਾਰੀ: ਬਿਲ ਅਤੇ ਹਿਸਾਬ ਕਲਾਇੰਟ ਦੇ ਦਿੱਤੇ ਡੇਟਾ ਤੋਂ ਬਣਦਾ ਹੈ। ਦਿੱਤਾ ਡੇਟਾ ਗਲਤ ਜਾਂ ਅਧੂਰਾ ਹੋਵੇ ਤਾਂ ਉਸ ਦੀ ਜ਼ਿੰਮੇਵਾਰੀ ਕਲਾਇੰਟ ਦੀ ਹੋਵੇਗੀ। ਹਰ ਬਿਲ/ਰਿਪੋਰਟ ਵਰਤਣ ਜਾਂ ਫਾਈਲ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਖੁਦ ਜਾਂਚ ਲਓ।",
+    "ਪਹਿਲਾਂ ਪੇਮੈਂਟ ਵਾਲੇ ਪਲਾਨ: ਪਹਿਲਾਂ ਪੇਮੈਂਟ ਵਾਲੇ ਪਲਾਨ (Pro / Premium) ਵਿੱਚ ਪੇਮੈਂਟ ਮਿਲਣ ਤੋਂ ਬਾਅਦ ਹੀ ਕੰਮ ਸ਼ੁਰੂ ਹੋਵੇਗਾ। ਇਨ੍ਹਾਂ ਪਲਾਨਾਂ ’ਤੇ ਫਰੀ ਟਰਾਇਲ ਨਹੀਂ ਹੈ।"
+  ],
+  tenderNote:"ਸਾਫ਼ ਵਾਅਦਾ: ਅਸੀਂ ਟੈਂਡਰ ਲੱਭ ਕੇ ਲਿੰਕ, EMD, ਆਖਰੀ ਤਾਰੀਖ਼ ਅਤੇ ਡੌਕੂਮੈਂਟ ਚੈਕਲਿਸਟ ਦਿਆਂਗੇ। ਬਿਡਿੰਗ ਤੁਹਾਨੂੰ ਖੁਦ ਕਰਨੀ ਹੋਵੇਗੀ — ਟੈਂਡਰ ਮਿਲਣ ਦੀ ਕੋਈ ਗਾਰੰਟੀ ਨਹੀਂ ਹੈ।",
+  steps:[
+    {chap:"ਬਿਲ ਫੋਟੋ",title:"ਬਿਲ ਦੀ ਫੋਟੋ ਭੇਜੋ",instr:"ਚਮਕਦੇ ਬਟਨ ’ਤੇ ਟੈਪ ਕਰੋ। ਮਾਲਕ ਨੂੰ ਬੱਸ ਇੰਨਾ ਹੀ ਕਰਨਾ ਹੈ।",
+     screen:"ਅੱਜ ਦੇ ਬਿਲ",rows:[["ਸਟੀਲ ਸ਼ੀਟ ਬਿਲ","₹48,200"],["ਪੇਂਟ ਬਿਲ","₹6,750"],["ਟਰਾਂਸਪੋਰਟ","₹3,400"]],
+     btn:"📷 ਬਿਲ ਦੀ ਫੋਟੋ ਭੇਜੋ",rt:"ਹਿਸਾਬ ਤਿਆਰ ✓",
+     lines:["ਕੁੱਲ ਲਾਗਤ: ₹58,350","ਵਿਕਰੀ: ₹72,000","ਮੁਨਾਫ਼ਾ: ₹13,650 — ਉਸੇ ਦਿਨ ਸਾਫ਼"]},
+    {chap:"ਡੀਲਰ ਆਰਡਰ",title:"ਰਾਤ ਨੂੰ ਡੀਲਰ ਦਾ ਆਰਡਰ",instr:"ਡੀਲਰ ਰਾਤ ਨੂੰ ਆਰਡਰ ਭੇਜਦਾ ਹੈ। ਸਵੇਰ ਦੀ ਸਮਰੀ ਵੇਖਣ ਲਈ ਟੈਪ ਕਰੋ।",
+     screen:"ਨਵਾਂ ਆਰਡਰ • ਰਾਤ 10:42",rows:[["ਡੀਲਰ","ਉਦਾਹਰਣ ਡੀਲਰ"],["ਅਲਮਾਰੀ 6 ਫੁੱਟ","20 ਪੀਸ"],["ਡਿਲੀਵਰੀ","ਸ਼ੁੱਕਰਵਾਰ"]],
+     btn:"ਸਵੇਰ ਦੀ ਸਮਰੀ ਵੇਖੋ",rt:"ਸਵੇਰ ਦੀ ਸਮਰੀ ਤਿਆਰ ✓",
+     lines:["20 ਅਲਮਾਰੀਆਂ ਬਣਾਉਣੀਆਂ ਹਨ","ਕਿੰਨਾ ਮਾਲ ਲੱਗੇਗਾ, ਲਿਸਟ ਤਿਆਰ","ਡਿਲੀਵਰੀ ਸ਼ੁੱਕਰਵਾਰ — ਕੋਈ ਕਨਫਿਊਜ਼ਨ ਨਹੀਂ"]},
+    {chap:"ਪੇਮੈਂਟ ਰਿਮਾਈਂਡਰ",title:"ਪੇਮੈਂਟ ਬਾਕੀ? ਇੱਕ ਟੈਪ",instr:"ਇੱਕ ਹਫ਼ਤਾ ਹੋ ਗਿਆ, ਪੇਮੈਂਟ ਬਾਕੀ ਹੈ। ਮਾਲਕ ਇੱਕ ਟੈਪ ਕਰੇ — ਰਿਮਾਈਂਡਰ ਚਲਾ ਗਿਆ।",
+     screen:"ਪੇਮੈਂਟ ਬਾਕੀ ਹੈ",rows:[["ਉਦਾਹਰਣ ਡੀਲਰ","₹72,000"],["ਬਕਾਇਆ ਕਦੋਂ ਤੋਂ","7 ਦਿਨ"],["ਸਥਿਤੀ","ਬਾਕੀ ਹੈ","warn"]],
+     btn:"ਪੇਮੈਂਟ ਰਿਮਾਈਂਡਰ ਭੇਜੋ",rt:"WhatsApp ’ਤੇ ਰਿਮਾਈਂਡਰ ਤਿਆਰ ✓",
+     lines:["ਨਿਮਰ ਮੈਸੇਜ ਲਿਖਿਆ ਹੋਇਆ ਮਿਲੇਗਾ","ਮਾਲਕ ਨੂੰ ਸਿਰਫ਼ ਸੈਂਡ ਦਬਾਉਣਾ ਹੈ","ਅਜੀਬ ਫੋਨ ਕਾਲ ਦੀ ਲੋੜ ਨਹੀਂ"]},
+    {chap:"ਕੋਟੇਸ਼ਨ",title:"ਰੇਟ ਕਨਫਰਮ ਕਰੋ, ਕੋਟੇਸ਼ਨ ਭੇਜੋ",instr:"ਪਹਿਲਾਂ ਰੇਟ ਕਨਫਰਮ, ਫਿਰ ਕੋਟੇਸ਼ਨ। ਪੁਰਾਣੇ ਰੇਟ ਦਾ ਨੁਕਸਾਨ ਨਹੀਂ।",
+     screen:"ਰੇਟ ਕਨਫਰਮੇਸ਼ਨ",rows:[["ਅੱਜ ਦਾ ਸਟੀਲ ਰੇਟ","₹72 / ਕਿਲੋ"],["ਅਲਮਾਰੀ ਦਾ ਵਜ਼ਨ","48 ਕਿਲੋ"],["ਕੋਟ ਕੀਤਾ ਭਾਅ","₹6,900 / ਪੀਸ"]],
+     btn:"ਰੇਟ ਕਨਫਰਮ ਕਰਕੇ ਕੋਟੇਸ਼ਨ ਭੇਜੋ",rt:"ਕੋਟੇਸ਼ਨ ਭੇਜ ਦਿੱਤਾ ✓",
+     lines:["ਭਾਅ ਅੱਜ ਦੇ ਰੇਟ ’ਤੇ ਲੌਕ","ਡੀਲਰ ਨੂੰ WhatsApp ’ਤੇ ਮਿਲਿਆ","ਸਿਰਫ਼ ਅੱਜ ਲਈ ਮਾਨਯ — ਸਾਫ਼ ਲਿਖਿਆ"]},
+    {chap:"GST / ਨਾਰਮਲ ਬਿਲ",title:"GST ਬਿਲ ਜਾਂ ਨਾਰਮਲ ਬਿਲ?",instr:"ਮਾਲਕ ਖੁਦ ਚੁਣੇ। ਦੋਵੇਂ ਬਿਲ ਤਿਆਰ ਹਨ — ਚੁਣਨ ਲਈ ਟੈਪ ਕਰੋ।",
+     screen:"ਬਿਲ ਬਣਾਓ",rows:[["ਆਰਡਰ ਦੀ ਰਕਮ","₹72,000"]],
+     choice:[["GST ਬਿਲ","GST ਨੰਬਰ ਦੇ ਨਾਲ"],["ਨਾਰਮਲ ਬਿਲ","ਸਾਦਾ ਬਿਲ"]],
+     btn:"ਬਿਲ ਦੀ ਕਿਸਮ ਚੁਣੋ",rt:"ਬਿਲ ਤਿਆਰ, ਤੁਹਾਡੀ ਪਸੰਦ ✓",
+     lines:["ਡੀਲਰ ਮੰਗੇ ਤਾਂ GST ਬਿਲ","ਨਾ ਮੰਗੇ ਤਾਂ ਨਾਰਮਲ ਬਿਲ","ਦੋਵੇਂ ਤੁਹਾਡੇ ਰਿਕਾਰਡ ਵਿੱਚ ਸੇਵ","ਤੁਹਾਡਾ ਨਾਂ, ਲੋਗੋ, ਕੰਪਨੀ ਦਾ ਨਾਂ, ਪਤਾ, ਫੋਨ ਅਤੇ GST ਨੰਬਰ ਬਿਲ ’ਤੇ ਆਵੇਗਾ \u2014 Pro ਅਤੇ Premium ਦੋਵਾਂ ਵਿੱਚ","ਪੂਰਾ ਕਸਟਮਾਈਜ਼ਡ ਫਾਰਮਲ ਬਿਲ, ਅਸੀਂ ਬਣਾ ਕੇ ਦਿਆਂਗੇ \u2014 ਜਿਵੇਂ ਬਿਲਿੰਗ ਵੈੱਬਸਾਈਟ ਦਿੰਦੀ ਹੈ","ਫ਼ਰਕ ਸਿਰਫ਼ ਇੰਨਾ: Pro ਵਿੱਚ ਛੋਟਾ \u201cPowered by NM Enterprises\u201d ਵਾਟਰਮਾਰਕ ਫੁਟਰ \u2022 Premium ਵਿੱਚ ਕੋਈ ਵਾਟਰਮਾਰਕ ਨਹੀਂ"]},
+    {chap:"ਵਰਕਰ ਸੈਲਰੀ",title:"ਵਰਕਰ ਹਾਜ਼ਰੀ ਅਤੇ ਸੈਲਰੀ",instr:"ਰੋਜ਼ ਹਾਜ਼ਰੀ ਲੱਗੇਗੀ, ਮਹੀਨੇ ਦੇ ਅੰਤ ਵਿੱਚ ਸੈਲਰੀ ਤਿਆਰ। ਵੇਖਣ ਲਈ ਟੈਪ ਕਰੋ।",
+     screen:"ਵਰਕਰ ਹਾਜ਼ਰੀ",rows:[["ਅੱਜ ਹਾਜ਼ਰ","9 ਵਿੱਚੋਂ 8"],["ਗੈਰਹਾਜ਼ਰ","1"],["ਓਵਰਟਾਈਮ","2 ਘੰਟੇ"]],
+     btn:"ਸੈਲਰੀ ਵੇਖੋ",rt:"ਸੈਲਰੀ ਦਾ ਹਿਸਾਬ ਤਿਆਰ ✓",
+     lines:["ਹਾਜ਼ਰੀ ਦੇ ਦਿਨ ਆਪਣੇ ਆਪ ਗਿਣੇ ਗਏ","ਐਡਵਾਂਸ ਪਹਿਲਾਂ ਹੀ ਘਟਾ ਦਿੱਤਾ","ਦੇਣ ਵਾਲੀ ਰਕਮ ਸਾਫ਼ — ਰਜਿਸਟਰ ਦੀ ਲੜਾਈ ਨਹੀਂ"]},
+    {chap:"ਟੈਂਡਰ ਫਾਈਂਡਰ",title:"ਤੁਹਾਡੇ ਲਈ ਟੈਂਡਰ ਲੱਭਿਆ",instr:"ਅਸੀਂ ਤੁਹਾਡੇ ਪ੍ਰੋਡਕਟ ਦੇ ਟੈਂਡਰ ਲੱਭਦੇ ਹਾਂ। ਜਾਣਕਾਰੀ ਵੇਖਣ ਲਈ ਟੈਪ ਕਰੋ।",
+     screen:"ਟੈਂਡਰ ਫਾਈਂਡਰ",rows:[["ਟੈਂਡਰ","ਅਲਮਾਰੀ ਸਪਲਾਈ"],["EMD","₹25,000"],["ਆਖਰੀ ਤਾਰੀਖ਼","28 ਦਸੰਬਰ (ਉਦਾਹਰਣ)"]],
+     btn:"ਟੈਂਡਰ ਦੀ ਜਾਣਕਾਰੀ ਵੇਖੋ",rt:"ਟੈਂਡਰ ਦੀ ਜਾਣਕਾਰੀ ਤਿਆਰ ✓",
+     lines:["ਅਪਲਾਈ ਕਰਨ ਦਾ ਸਿੱਧਾ ਲਿੰਕ","EMD ਦੀ ਰਕਮ ਅਤੇ ਆਖਰੀ ਤਾਰੀਖ਼","ਡੌਕੂਮੈਂਟ ਚੈਕਲਿਸਟ, ਸਟੈਪ-ਬਾਈ-ਸਟੈਪ"],
+     note:true}
+  ],
+  plans:[
+    {name:"Basic",price:"₹499",tag:"ਸ਼ੁਰੂਆਤ ਕਰਨ ਵਾਲੀ ਛੋਟੀ ਫੈਕਟਰੀ ਲਈ",pop:false,feats:[
+      "ਬਿਲ ਦੀ ਫੋਟੋ ਭੇਜੋ — ਹਿਸਾਬ ਤਿਆਰ","ਲਾਗਤ ਅਤੇ ਮੁਨਾਫ਼ੇ ਦੀ ਰਿਪੋਰਟ","ਮਾਲਕ ਦੇ ਇੱਕ ਟੈਪ ਨਾਲ ਪੇਮੈਂਟ ਰਿਮਾਈਂਡਰ"]},
+    {name:"Pro",price:"₹2,499",tag:"ਨਿਯਮਿਤ ਡੀਲਰ ਵਾਲੀ ਫੈਕਟਰੀ ਲਈ",pop:true,feats:[
+      ["plus","Basic ਦੀ ਸਭ ਸੁਵਿਧਾ"],"ਡੀਲਰ ਆਰਡਰ ਲੈਣਾ","WhatsApp ’ਤੇ ਰੇਟ ਕੋਟੇਸ਼ਨ","ਡੀਲਰ ਲੈਜਰ — ਕਿਸ ਦਾ ਕਿੰਨਾ ਬਾਕੀ","GST ਬਿਲ ਜਾਂ ਨਾਰਮਲ ਬਿਲ \u2014 ਮਾਲਕ ਚੁਣੇ। ਤੁਹਾਡਾ ਨਾਂ, ਲੋਗੋ, ਕੰਪਨੀ ਦਾ ਨਾਂ, ਪਤਾ, ਫੋਨ ਅਤੇ GST ਨੰਬਰ ਵਾਲਾ ਪੂਰਾ ਕਸਟਮਾਈਜ਼ਡ ਫਾਰਮਲ ਬਿਲ ਅਸੀਂ ਬਣਾ ਕੇ ਦਿਆਂਗੇ, ਜਿਵੇਂ ਬਿਲਿੰਗ ਵੈੱਬਸਾਈਟ ਦਿੰਦੀ ਹੈ (ਛੋਟਾ \u201cPowered by NM Enterprises\u201d ਵਾਟਰਮਾਰਕ ਫੁਟਰ)"]},
+    {name:"Premium",price:"₹3,999",tag:"ਪੂਰੀ ਫੈਕਟਰੀ, ਪੂਰੀ ਤਰ੍ਹਾਂ ਸੌਰਟਡ",pop:false,feats:[
+      ["plus","Pro ਦੀ ਸਭ ਸੁਵਿਧਾ"],"GST ਬਿਲ ਜਾਂ ਨਾਰਮਲ ਬਿਲ \u2014 ਮਾਲਕ ਚੁਣੇ। ਤੁਹਾਡਾ ਨਾਂ, ਲੋਗੋ, ਕੰਪਨੀ ਦਾ ਨਾਂ, ਪਤਾ, ਫੋਨ ਅਤੇ GST ਨੰਬਰ ਵਾਲਾ ਪੂਰਾ ਕਸਟਮਾਈਜ਼ਡ ਫਾਰਮਲ ਬਿਲ ਅਸੀਂ ਬਣਾ ਕੇ ਦਿਆਂਗੇ, ਜਿਵੇਂ ਬਿਲਿੰਗ ਵੈੱਬਸਾਈਟ ਦਿੰਦੀ ਹੈ, ਕੋਈ ਵਾਟਰਮਾਰਕ ਨਹੀਂ","CA ਲਈ ਤਿਆਰ ਰਿਪੋਰਟ","ਡੀਲਰ ਲਈ ਡੇਲੀ-ਰੇਟ ਕੈਟਾਲੌਗ","ਵਰਕਰ ਹਾਜ਼ਰੀ ਅਤੇ ਸੈਲਰੀ","ਟੈਂਡਰ ਫਾਈਂਡਰ"],note:true}
+  ],
+  compare:{title:"ਤਿੰਨਾਂ ਪਲਾਨਾਂ ਦੀ ਤੁਲਨਾ",feature:"ਸੁਵਿਧਾ",yes:"ਹਾਂ",no:"ਨਹੀਂ",
+    labels:["ਭਾਅ","ਕੰਮ ਕਿਵੇਂ ਹੋਵੇਗਾ","ਫਰੀ ਟਰਾਇਲ","ਬਿਲ ਫੋਟੋ ਹਿਸਾਬ","ਪੇਮੈਂਟ ਰਿਮਾਈਂਡਰ","ਡੀਲਰ ਆਰਡਰ ਲੈਣਾ","ਰੇਟ ਕੋਟੇਸ਼ਨ","ਡੀਲਰ ਲੈਜਰ","GST / ਨਾਰਮਲ ਬਿਲ \u2014 ਮਾਲਕ ਚੁਣੇ","ਕਸਟਮਾਈਜ਼ਡ ਬਿਲ \u2014 ਤੁਹਾਡਾ ਨਾਂ, ਲੋਗੋ, ਪਤਾ, ਫੋਨ, GST ਨੰਬਰ","ਬਿਲ ਵਾਟਰਮਾਰਕ","CA ਲਈ ਤਿਆਰ ਰਿਪੋਰਟ","ਡੇਲੀ-ਰੇਟ ਕੈਟਾਲੌਗ","ਵਰਕਰ ਹਾਜ਼ਰੀ ਅਤੇ ਸੈਲਰੀ","ਟੈਂਡਰ ਫਾਈਂਡਰ","ਇੱਕ ਵਾਰ ਦਾ ਸੈੱਟਅੱਪ"],
+    mode:["ਸੈਮੀ-ਆਟੋਮੈਟਿਕ","ਪੂਰੀ ਤਰ੍ਹਾਂ ਆਟੋਮੈਟਿਕ","ਪੂਰੀ ਤਰ੍ਹਾਂ ਆਟੋਮੈਟਿਕ"],
+    billMark:["\u2014","ਛੋਟਾ ਫੁਟਰ: Powered by NM Enterprises","ਕੋਈ ਵਾਟਰਮਾਰਕ ਨਹੀਂ"],
+    setupNote:"ਪਹਿਲੇ 5 ਗਾਹਕਾਂ ਲਈ ਸੈੱਟਅੱਪ FREE। Pro ਅਤੇ Premium ਵਿੱਚ ਪਹਿਲਾਂ ਪੇਮੈਂਟ, ਫਰੀ ਟਰਾਇਲ ਨਹੀਂ।"},
+  why:[
+    ["ਮਾਲਕ ਸਿਰਫ਼ ਬਿਲ ਦੀ ਫੋਟੋ ਭੇਜੇ","ਟਾਈਪਿੰਗ ਨਹੀਂ, ਰਜਿਸਟਰ ਨਹੀਂ, ਕੰਪਿਊਟਰ ਨਹੀਂ। ਫੋਟੋ ਭੇਜੋ, ਕੰਮ ਖਤਮ।"],
+    ["ਹਿਸਾਬ ਅਸੀਂ ਕਰਦੇ ਹਾਂ","ਲਾਗਤ, ਮੁਨਾਫ਼ਾ, ਲੈਜਰ — ਸਾਡੀ ਟੀਮ ਤਿਆਰ ਕਰਕੇ ਰਿਪੋਰਟ ਭੇਜੇਗੀ।"],
+    ["ਸਪੋਰਟ ਤੁਹਾਡੀ ਭਾਸ਼ਾ ਵਿੱਚ","English, ਹਿੰਦੀ, Hinglish ਜਾਂ ਪੰਜਾਬੀ — ਜਿਵੇਂ ਘਰ ਵਿੱਚ ਗੱਲ ਕਰਦੇ ਹੋ, ਉਵੇਂ ਹੀ।"],
+    ["ਸੈੱਟਅੱਪ ਵਾਕਥਰੂ ਹਰ ਪਲਾਨ ਵਿੱਚ","Basic ਹੋਵੇ ਜਾਂ Premium, ਸੈੱਟਅੱਪ ਕਰਕੇ ਕਾਲ ’ਤੇ ਸਟੈਪ-ਬਾਈ-ਸਟੈਪ ਸਿਖਾਵਾਂਗੇ।"]
+  ]
+}
+};
+
+var lang = "en";
+var step = 0;       /* 0..6 steps, 7 = complete */
+var phase = "tap";  /* tap | done */
+var TOTAL = 7;
+
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function el(id){return document.getElementById(id);}
+
+function render(){
+  var t = T[lang];
+  document.documentElement.lang = (lang==="hi"?"hi":lang==="pa"?"pa":"en");
+  el("badge").textContent = t.badge;
+  el("heroTitle").textContent = t.heroTitle;
+  el("heroSub").textContent = t.heroSub;
+  el("startDemo").textContent = t.startDemo;
+  el("seePlans").textContent = t.seePlans;
+  el("demoTitle").textContent = t.demoTitle;
+  el("demoSub").textContent = t.demoSub;
+  el("restartBtn").textContent = t.restart;
+  el("plansTitle").textContent = t.plansTitle;
+  el("plansSub").textContent = t.plansSub;
+  el("setupLine").innerHTML = t.setupLine;
+  el("setupSub").textContent = t.setupSub;
+  el("payBanner").textContent = t.payBanner;
+  el("whyTitle").textContent = t.whyTitle;
+  el("whySub").textContent = t.whySub;
+  el("footerLine").textContent = t.footerLine;
+  el("heroDisclaimer").textContent = t.disclaimerShort;
+  el("demoDisclaimer").textContent = t.disclaimerShort;
+  el("plansDisclaimer").textContent = t.disclaimerShort;
+  el("footerDisclaimer").textContent = t.disclaimerShort;
+  el("disclaimerTitle").textContent = t.disclaimerTitle;
+  var dl = "";
+  for(var d=0;d<t.disclaimerPoints.length;d++){ dl += "<li>"+esc(t.disclaimerPoints[d])+"</li>"; }
+  el("disclaimerList").innerHTML = dl;
+
+  /* chapters */
+  var ch = "";
+  for(var i=0;i<TOTAL;i++){
+    var cls = "chap" + (i===step?" now":(i<step?" done":""));
+    ch += '<button class="'+cls+'" data-step="'+i+'">'+(i+1)+'. '+esc(t.steps[i].chap)+'</button>';
+  }
+  el("chapters").innerHTML = ch;
+  var chapBtns = el("chapters").querySelectorAll("button");
+  for(var c=0;c<chapBtns.length;c++){
+    chapBtns[c].addEventListener("click",function(){
+      step = parseInt(this.getAttribute("data-step"),10); phase="tap"; render();
+    });
+  }
+
+  /* progress */
+  var shown = Math.min(step+1,TOTAL);
+  var pct = step>=TOTAL ? 100 : Math.round(((step+(phase==="done"?1:0))/TOTAL)*100);
+  el("stepMeta").textContent = t.stepOf(shown,TOTAL);
+  el("stepPct").textContent = pct+"%";
+  el("barFill").style.width = pct+"%";
+
+  /* instruction + screen */
+  if(step>=TOTAL){
+    el("instr").innerHTML = '<div class="k">'+esc(t.doneK)+'</div><div class="t">'+esc(t.doneTitle)+'</div>';
+    el("screen").innerHTML =
+      '<div class="screen-head"><div class="app">NM Enterprises</div><div class="st">'+esc(t.doneTitle)+'</div></div>'+
+      '<div class="screen-body"><div class="complete"><div class="big">✓</div><h3>'+esc(t.doneTitle)+'</h3><p>'+esc(t.doneSub)+'</p></div>'+
+      '<div class="tap-zone"><button class="tap-btn" id="toPlans">'+esc(t.seePlansBtn)+'</button></div></div>';
+    el("toPlans").addEventListener("click",function(){
+      el("plans").scrollIntoView({behavior:"smooth"});
+    });
+  } else {
+    var s = t.steps[step];
+    el("instr").innerHTML = '<div class="k">'+esc(t.stepOf(step+1,TOTAL))+'</div><div class="t">'+esc(s.title)+'</div><div class="d">'+esc(s.instr)+'</div>';
+    var rows = "";
+    for(var r=0;r<s.rows.length;r++){
+      var row = s.rows[r];
+      rows += '<div class="row"><span class="l">'+esc(row[0])+'</span><span class="v'+(row[2]?" "+row[2]:"")+'">'+esc(row[1])+'</span></div>';
+    }
+    if(s.choice){
+      rows += '<div class="choice"><div>'+esc(s.choice[0][0])+'<small>'+esc(s.choice[0][1])+'</small></div><div>'+esc(s.choice[1][0])+'<small>'+esc(s.choice[1][1])+'</small></div></div>';
+    }
+    var bottom;
+    if(phase==="tap"){
+      bottom = '<div class="tap-zone"><span class="tap-chip">'+esc(t.tapHere)+'</span><button class="tap-btn pulse" id="tapBtn">'+esc(s.btn)+'</button></div>';
+    } else {
+      var lis = "";
+      for(var l=0;l<s.lines.length;l++){ lis += "<li>"+esc(s.lines[l])+"</li>"; }
+      bottom = '<div class="result"><div class="rt">'+esc(s.rt)+'</div><ul>'+lis+'</ul>'+
+        (s.note?'<div class="note">'+esc(t.tenderNote)+'</div>':'')+
+        '<button class="next-btn" id="nextBtn">'+esc(step===TOTAL-1?t.seePlansBtn:t.next)+'</button></div>';
+    }
+    el("screen").innerHTML =
+      '<div class="screen-head"><div class="app">NM Enterprises</div><div class="st">'+esc(s.screen)+'</div></div>'+
+      '<div class="screen-body">'+rows+bottom+'</div>';
+    if(phase==="tap"){
+      el("tapBtn").addEventListener("click",function(){ phase="done"; render(); });
+    } else {
+      el("nextBtn").addEventListener("click",function(){
+        step++; phase="tap"; render();
+        if(step>=TOTAL){ el("demo").scrollIntoView({behavior:"smooth"}); }
+      });
+    }
+  }
+
+  /* plans */
+  var pg = "";
+  for(var p=0;p<t.plans.length;p++){
+    var pl = t.plans[p];
+    var feats = "";
+    for(var f=0;f<pl.feats.length;f++){
+      var ft = pl.feats[f];
+      if(Array.isArray(ft)){ feats += '<li class="plus">'+esc(ft[1])+'</li>'; }
+      else { feats += "<li>"+esc(ft)+"</li>"; }
+    }
+    pg += '<article class="plan'+(pl.pop?" pop":"")+'">'+
+      (pl.pop?'<span class="pop-tag">'+esc(t.popular)+'</span>':"")+
+      '<div class="pname">'+esc(pl.name)+'</div>'+
+      '<div class="price">'+esc(pl.price)+' <small>'+esc(t.perMonth)+'</small></div>'+
+      '<div class="ptag">'+esc(pl.tag)+'</div>'+
+      '<div class="mode-box"><div class="mode-title">'+esc(t.modes[p][0])+'</div><p>'+esc(t.modes[p][1])+'</p><span class="terms '+t.modes[p][3]+'">'+esc(t.modes[p][2])+'</span></div>'+
+      '<ul>'+feats+"</ul>"+
+      (pl.note?'<div class="pnote">'+esc(t.tenderNote)+"</div>":"")+
+      "</article>";
+  }
+  el("planGrid").innerHTML = pg;
+
+
+  /* comparison table */
+  el("compareTitle").textContent = t.compare.title;
+  el("compareNote").textContent = t.compare.setupNote;
+  var ROWS = ["price","mode",[1,0,0],[1,1,1],[1,1,1],[0,1,1],[0,1,1],[0,1,1],
+              [0,1,1],[0,1,1],"billMark",[0,0,1],[0,0,1],[0,0,1],[0,0,1],"setup"];
+  var ct = '<table class="compare"><colgroup><col class="c-feat"><col class="c-plan"><col class="c-plan"><col class="c-plan"></colgroup><thead><tr><th scope="col">'+esc(t.compare.feature)+"</th>";
+  for(var hp=0;hp<t.plans.length;hp++){
+    ct += '<th scope="col"'+(t.plans[hp].pop?' class="pro-col"':"")+">"+esc(t.plans[hp].name)+
+          "<small>"+esc(t.plans[hp].price)+" "+esc(t.perMonth)+"</small></th>";
+  }
+  ct += "</tr></thead><tbody>";
+  for(var ri=0;ri<ROWS.length;ri++){
+    ct += '<tr><th scope="row">'+esc(t.compare.labels[ri])+"</th>";
+    for(var ci=0;ci<3;ci++){
+      var cls = t.plans[ci].pop ? ' class="pro-col"' : "";
+      var cell;
+      if(ROWS[ri]==="price"){
+        cell = '<span class="price-cell">'+esc(t.plans[ci].price)+"<small>"+esc(t.perMonth)+"</small></span>";
+      } else if(ROWS[ri]==="mode"){
+        cell = '<span class="mode-cell">'+esc(t.compare.mode[ci])+"</span>";
+      } else if(ROWS[ri]==="billMark"){
+        cell = '<span class="bill-cell">'+esc(t.compare.billMark[ci])+"</span>";
+      } else if(ROWS[ri]==="setup"){
+        cell = '<span class="price-cell">₹4,999</span>';
+      } else if(ROWS[ri][ci]){
+        cell = '<span class="tick" role="img" aria-label="'+esc(t.compare.yes)+'">✓</span>';
+      } else {
+        cell = '<span class="cross" role="img" aria-label="'+esc(t.compare.no)+'">✕</span>';
+      }
+      ct += "<td"+cls+">"+cell+"</td>";
+    }
+    ct += "</tr>";
+  }
+  ct += "</tbody></table>";
+  el("compareTable").innerHTML = ct;
+
+  /* why */
+  var wg = "";
+  for(var w=0;w<t.why.length;w++){
+    wg += '<div class="why-card"><div class="num">'+(w+1)+'</div><h3>'+esc(t.why[w][0])+'</h3><p>'+esc(t.why[w][1])+"</p></div>";
+  }
+  el("whyGrid").innerHTML = wg;
+}
+
+var langBtns = document.querySelectorAll(".lang-btn");
+for(var b=0;b<langBtns.length;b++){
+  langBtns[b].addEventListener("click",function(){
+    lang = this.getAttribute("data-lang");
+    for(var j=0;j<langBtns.length;j++){
+      langBtns[j].setAttribute("aria-pressed", langBtns[j]===this ? "true" : "false");
+    }
+    render();
+  });
+}
+el("restartBtn").addEventListener("click",function(){ step=0; phase="tap"; render(); });
+
+render();
+</script>
+</body>
+</html>
